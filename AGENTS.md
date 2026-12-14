@@ -45,3 +45,10 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Storefront architecture
+- Keep the finite menu and editable prices in `src/lib/menu.ts`; unknown prices stay nullable to avoid invented totals.
+- Keep pure cart/receipt rules in `src/lib/cart.ts` and cover them in `src/test/cart.test.ts` so messenger receipts reflect the selected variants.
+- Persist guest cart contents in Lovable Cloud via token-scoped RPCs; browser storage holds only the random capability token, never customer details.
+- Use Radix Dialog for the cart drawer to preserve focus trapping, Escape dismissal and accessible names.
+- Use CDN asset pointers for food imagery and semantic CSS tokens for presentation to keep media outside source control and styling consistent.
